@@ -135,20 +135,13 @@ function initContactForm() {
                 return;
             }
             
-            // Simulate form submission
-            const submitButton = contactForm.querySelector('button[type="submit"]');
-            const originalText = submitButton.textContent;
-            
-            submitButton.textContent = 'Sending...';
-            submitButton.disabled = true;
-            
-            // Simulate API call
-            setTimeout(() => {
-                showNotification('Thank you for your message! I\'ll get back to you soon.', 'success');
-                contactForm.reset();
-                submitButton.textContent = originalText;
-                submitButton.disabled = false;
-            }, 2000);
+            // No backend on GitHub Pages: open the visitor's email app with the message filled in
+            const body = `${message}\n\n— ${name} (${email})`;
+            const mailto = 'mailto:sabarisvh@gmail.com'
+                + '?subject=' + encodeURIComponent(subject)
+                + '&body=' + encodeURIComponent(body);
+            window.location.href = mailto;
+            showNotification('Opening your email app to send the message...', 'success');
         });
     }
 }
@@ -271,11 +264,11 @@ function initTypingEffect() {
     if (!subtitle) return;
     
     const roles = [
-        'Researcher & Developer',
-        'AI/ML Specialist',
-        'Data Scientist',
-        'Academic Researcher',
-        'Innovation Leader'
+        'Senior Research Engineer at 3M',
+        'Polymer Composites Researcher',
+        'Materials Characterization Expert',
+        'Finite Element Modeler',
+        'AI for Materials Enthusiast'
     ];
     
     let currentRole = 0;
